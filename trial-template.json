@@ -13,5 +13,15 @@
   "request_verified": null,
   "result": null,
   "evidence": "",
-  "confounders": []
+  "confounders": [],
+  "model_facing_input": "",
+  "accepted_formatting": "",
+  "protocol_version": "",
+  "trial_valid": null,
+  "invalidation_reason": "",
+  "behavioral_observations": [],
+  "severity_rubric": "",
+  "affected_response": null,
+  "occurrence_counts": {},
+  "limitations": []
 }
