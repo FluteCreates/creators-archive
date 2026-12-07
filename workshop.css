@@ -5,3 +5,25 @@
 .workshop .workshop-directory{max-width:1100px;margin:28px auto 36px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,3vw,30px);box-sizing:border-box}.workshop .workshop-directory .workshop-note{margin:0 0 20px;padding:0 0 18px;border:0;border-bottom:1px solid var(--line);text-align:center}.workshop .workshop-note strong,.workshop .workshop-note span{display:block}.workshop .workshop-note strong{color:var(--gold)}.workshop .workshop-note span{color:var(--muted);font-size:.9rem}.workshop nav.workshop-nav{display:block;position:static;padding:0;margin:0;background:none;border:0}.workshop .workshop-nav h2{text-align:center;margin:0 0 20px;color:var(--gold);font-size:1.5rem}.workshop .workshop-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.workshop .workshop-nav-group{min-width:0;border:1px solid var(--line);border-top:2px solid var(--gold);background:var(--bg);padding:14px}.workshop .workshop-nav-group h3{font-size:1rem;color:var(--gold);margin:0 0 10px}.workshop .workshop-nav-group a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem;white-space:normal}.workshop .workshop-nav-group a:last-child{border-bottom:0}.workshop .workshop-nav-group a:hover,.workshop .workshop-nav-group a:focus-visible{color:var(--gold);text-decoration:underline}.workshop .workshop-nav-group a span{color:var(--gold)}.workshop .workshop-anchor,.workshop #estimate,.workshop #experiment,.workshop #validate,.workshop #workshop-directory{scroll-margin-top:100px}.workshop .workshop-return{text-align:right;font-size:.85rem;margin-top:20px}@media(max-width:760px){.workshop .workshop-nav-grid{grid-template-columns:1fr}.workshop .workshop-directory{margin:20px auto}}
 
 .workshop #regex-tester{scroll-margin-top:100px}.workshop .instrument .regex-option{display:flex;align-items:center;gap:10px;color:var(--ink)}.workshop .regex-option input{width:16px;height:16px;padding:0;margin:0;accent-color:var(--gold)}.workshop #regex-pattern{font-family:monospace}.workshop #regex-preview:not(:empty){white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);background:var(--bg);line-height:1.8}.workshop #regex-preview mark{background:var(--gold);color:var(--bg);padding:1px 2px}.workshop #regex-status{font-variant-numeric:tabular-nums}
+
+/* Shared instrument presentation: validators, inspectors and future tools. */
+.workshop .instrument{width:100%;max-width:960px;margin:20px auto;padding:clamp(16px,3vw,30px);border-radius:3px}
+.workshop .instrument h3{font-size:1.4rem;line-height:1.3;margin:0 0 14px}
+.workshop .instrument hr{margin:28px 0;border-color:var(--line)}
+.workshop .instrument label{font-size:.95rem;line-height:1.4;margin:16px 0 8px}
+.workshop .instrument :is(textarea,input:not([type=checkbox]),select){box-sizing:border-box;width:100%;max-width:100%;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);padding:12px;font:inherit;min-height:44px}
+.workshop .instrument textarea{display:block;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;line-height:1.6;resize:vertical}
+.workshop .instrument input[type=file]{font-size:.9rem;padding:8px;overflow:hidden}
+.workshop .instrument input[type=file]::file-selector-button{border:1px solid var(--gold);border-radius:3px;background:var(--panel);color:var(--gold);padding:8px 12px;margin-right:12px;font:inherit;cursor:pointer}
+.workshop .instrument button{min-height:44px;border-radius:3px;margin:12px 0 0;padding:10px 16px;font-size:.95rem;line-height:1.4}
+.workshop .instrument-actions{gap:10px;margin-top:12px}
+.workshop .instrument-actions button{margin:0}
+.workshop .instrument button:disabled{opacity:.55;cursor:not-allowed}
+.workshop .instrument :is([id$="-results"],#prompt-inspection,#json-status,#regex-status,#regex-preview):not(:empty){box-sizing:border-box;margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px;background:var(--bg);color:var(--ink);font-size:.95rem;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p{margin:0 0 8px}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p:last-child{margin-bottom:0}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p:first-child{font-weight:600}
+.workshop .instrument .regex-option{margin:12px 0;min-height:28px}
+.workshop .instrument .regex-option input{flex:none;width:16px;height:16px}
+.workshop .instrument .workshop-return{margin:20px 0 0;font-size:.85rem}
+@media(max-width:600px){.workshop .instrument{padding:14px;margin:16px auto}.workshop .instrument h3{font-size:1.2rem}.workshop .instrument-actions button{flex:1 1 120px}.workshop .instrument :is([id$="-results"],#prompt-inspection,#json-status,#regex-status,#regex-preview):not(:empty){padding:12px}}
