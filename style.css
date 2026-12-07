@@ -6,3 +6,5 @@ article table{width:100%;border-collapse:collapse;font-size:.95rem;overflow-wrap
 
 /* RC3 editorial polish */
 .article-cover{margin:24px 0 32px}.article-cover img,.guide-cover{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.article-cover figcaption{text-align:center}.guide-cover{margin-bottom:18px;aspect-ratio:5/2;object-fit:cover}.related-guides{margin:48px 0;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.related-guides div{display:grid;gap:12px}.reader article{max-width:760px}article h2{font-size:clamp(1.55rem,3vw,2rem)}article h3{font-size:1.25rem}.toc{border-left:2px solid var(--line);padding-left:16px}.card h3{margin-top:12px}.card a{overflow-wrap:anywhere}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}@media(max-width:760px){.toc{border-left:0;border-bottom:1px solid var(--line);padding:0 0 16px}.related-guides{padding:16px}}
+
+.guide-link-separator{display:block;height:.75rem}
