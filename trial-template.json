@@ -1,0 +1,17 @@
+{
+  "test_id": "",
+  "trial_id": "",
+  "prompt_version": "",
+  "model": "",
+  "settings": {},
+  "character": "",
+  "persona": "",
+  "starter": "",
+  "prepared_context": "",
+  "player_input": "",
+  "generated_response": "",
+  "request_verified": null,
+  "result": null,
+  "evidence": "",
+  "confounders": []
+}
