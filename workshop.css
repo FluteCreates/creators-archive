@@ -27,3 +27,19 @@
 .workshop .instrument .regex-option input{flex:none;width:16px;height:16px}
 .workshop .instrument .workshop-return{margin:20px 0 0;font-size:.85rem}
 @media(max-width:600px){.workshop .instrument{padding:14px;margin:16px auto}.workshop .instrument h3{font-size:1.2rem}.workshop .instrument-actions button{flex:1 1 120px}.workshop .instrument :is([id$="-results"],#prompt-inspection,#json-status,#regex-status,#regex-preview):not(:empty){padding:12px}}
+
+/* Centered instrument layout and directory navigation. */
+.workshop .instrument{text-align:center}
+.workshop .instrument :is(h3,h4,label,p){text-align:center}
+.workshop .instrument .instrument-actions,.workshop #token-sections>div{justify-content:center}
+.workshop .instrument .regex-option{justify-content:center}
+.workshop .instrument :is(textarea,input[type=text],input[type=file]){text-align:left}
+.workshop .instrument :is([id$="-results"],#prompt-inspection,#regex-preview){text-align:left}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p{text-align:left}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p:first-child{text-align:center}
+.workshop #token-sections>label{text-align:left}
+.workshop .workshop-directory .workshop-note,.workshop .workshop-directory .workshop-note strong,.workshop .workshop-directory .workshop-note span{display:block;width:100%;text-align:center;margin-inline:auto}
+.workshop .workshop-directory .workshop-note strong{margin-bottom:6px}
+.workshop .instrument .workshop-return{text-align:center;margin:24px 0 0}
+.workshop .workshop-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1px solid var(--gold);border-radius:3px;background:var(--bg);color:var(--gold);font-weight:600;text-decoration:none}
+.workshop .workshop-return a:hover,.workshop .workshop-return a:focus-visible{background:var(--gold);color:var(--bg)}
