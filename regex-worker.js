@@ -1,0 +1,1 @@
+self.onmessage=({data:d})=>{try{const r=new RegExp(d.pattern,d.ignore?'gi':'g'),a=[];let m;while((m=r.exec(d.sample))!==null){a.push([m.index,m[0].length]);if(!m[0].length)r.lastIndex++;if(a.length>=1000)break}self.postMessage({a,limited:a.length===1000})}catch(e){self.postMessage({error:e.message})}};
