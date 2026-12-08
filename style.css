@@ -156,3 +156,10 @@ main a:not(.cta):not(.brand):hover,main a:not(.cta):not(.brand):focus-visible{ t
 
 /* Button labels remain clean on hover and keyboard focus; ordinary text links retain underlines. */
 button:is(:hover,:focus-visible),a.cta:is(:hover,:focus-visible),a[role="button"]:is(:hover,:focus-visible),.archive-front .learning-entry a:is(:hover,:focus-visible),.learning-task>a:is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),.archive-catalogue .catalogue-volume>p>a[href]:is(:hover,:focus-visible),.archive-front #about>p>a[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible),.archive-home .discipline-links a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{ text-decoration:none!important; }
+
+/* Academy panels are article blocks, never horizontal navigation layouts. */
+.archive-guide main .academy-reading{display:block;float:none;width:100%;max-width:100%;min-width:0;position:static;grid-column:1/-1;overflow-wrap:break-word}
+.archive-guide main .academy-reading .academy-links{display:block;width:100%;max-width:100%;padding:8px 0;list-style:none}
+.archive-guide main .academy-reading .academy-links>li{display:block;width:100%;min-width:0;max-width:100%}
+.archive-guide main .academy-reading .academy-links a,.archive-guide main .academy-reading .academy-topic{display:flex;width:100%;box-sizing:border-box;word-break:normal;overflow-wrap:break-word;white-space:normal}
+.archive-guide main .academy-reading .academy-note{display:block;width:auto;word-break:normal}
