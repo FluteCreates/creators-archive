@@ -62,10 +62,11 @@
             return [1, first, pairs, triples, total, total * second];
           })();
       all(root, 'meter').forEach((meter, i) => {
-        meter.max = Math.max(...series, 1);
+        meter.max = Math.max(...(root.dataset.calculator === 'workload' ? series.slice(0, 5) : series), 1);
         meter.value = series[i];
         find(meter.parentElement, 'output').textContent = series[i].toLocaleString('en-US');
       });
+      if (root.dataset.calculator === 'workload') find(root, '.ch11-generation-unit').parentElement.querySelector('output').textContent = series[5].toLocaleString('en-US');
     };
     root.addEventListener('input', render);
     listen(root, '[data-reset]', () => { root.reset(); render(); });
@@ -109,7 +110,7 @@
   const studio = find(chapter, '[data-ch11-studio]');
   const updateStudio = () => {
     const text = [
-      ...all(studio, '[data-field]').map(input => input.value.trim()),
+      ...all(studio, '[data-field]').map((input, i) => { const value = input.value.trim(); return i === 0 && value ? '## ' + value.replace(/^#+\s*/, '') : value; }),
       ...all(studio, 'input[type=checkbox]:checked').map(input => input.value),
     ].filter(Boolean).join('\n\n');
     find(studio, 'pre').textContent = text;
