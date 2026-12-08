@@ -153,3 +153,6 @@ main a:not(.cta):not(.brand):hover,main a:not(.cta):not(.brand):focus-visible{ t
 .archive-guide .academy-reading .academy-index{display:inline-block;color:var(--gold,#e4b875);font-weight:600;overflow-wrap:anywhere}
 .archive-guide a[href^="https://lorebary.com/academy"]{text-underline-offset:3px}
 @media(max-width:480px){.archive-guide .academy-reading{padding:14px}.archive-guide .academy-reading .academy-links a,.archive-guide .academy-reading .academy-topic{padding:9px 2px}.archive-guide .academy-reading .academy-heading{gap:8px}}
+
+/* Button labels remain clean on hover and keyboard focus; ordinary text links retain underlines. */
+button:is(:hover,:focus-visible),a.cta:is(:hover,:focus-visible),a[role="button"]:is(:hover,:focus-visible),.archive-front .learning-entry a:is(:hover,:focus-visible),.learning-task>a:is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),.archive-catalogue .catalogue-volume>p>a[href]:is(:hover,:focus-visible),.archive-front #about>p>a[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible),.archive-home .discipline-links a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{ text-decoration:none!important; }
