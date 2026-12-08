@@ -163,3 +163,7 @@ button:is(:hover,:focus-visible),a.cta:is(:hover,:focus-visible),a[role="button"
 .archive-guide main .academy-reading .academy-links>li{display:block;width:100%;min-width:0;max-width:100%}
 .archive-guide main .academy-reading .academy-links a,.archive-guide main .academy-reading .academy-topic{display:flex;width:100%;box-sizing:border-box;word-break:normal;overflow-wrap:break-word;white-space:normal}
 .archive-guide main .academy-reading .academy-note{display:block;width:auto;word-break:normal}
+
+/* Keep Academy links legible against their hover background. */
+.archive-guide main .academy-reading a.academy-index:is(:hover,:focus-visible),.archive-guide main .academy-reading .academy-links a:is(:hover,:focus-visible){background:var(--gold,#e4b875);color:#101925;text-decoration:none;border-radius:4px}
+.archive-guide main .academy-reading a:is(:hover,:focus-visible)::before,.archive-guide main .academy-reading a:is(:hover,:focus-visible)::after{color:inherit}
