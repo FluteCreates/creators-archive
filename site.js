@@ -14,3 +14,5 @@ const learningChecks=[...document.querySelectorAll('[data-learning-stage]')];if(
 if(footer&&!footer.querySelector('a[href$="feedback.html"]')){const a=document.createElement('a');a.href='feedback.html';a.textContent='Feedback';footer.querySelector('nav')?.append(a)}
 
 if(footer&&!footer.querySelector('a[href$="contributors.html"]')){const a=document.createElement('a');a.href='contributors.html';a.textContent='Contributors';footer.querySelector('nav')?.append(a)}
+
+if(footer){const nav=footer.querySelector('nav');if(nav){for(const [label,url] of [['Workshop','workshop.html'],['Blog','blog.html']]){if(!nav.querySelector('a[href$="'+url+'"]')){const a=document.createElement('a');a.textContent=label;a.href=document.body.classList.contains('archive-error')?'/creators-archive/'+url:url;nav.insertBefore(a,nav.querySelector('a[href$="about.html"]'))}}}}
