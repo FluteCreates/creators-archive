@@ -87,3 +87,7 @@
 .archive-guide .pe-exercise input:is([type=radio],[type=checkbox]){width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--gold)}
 .archive-guide .pe-exercise input[type=range]{width:100%;padding:0;accent-color:var(--gold)}
 .archive-guide .pe-exercise button:is(:hover,:focus-visible){text-decoration:none}
+
+/* QA: compact native choices in the newer workshop containers. */
+.archive-guide :is(.ch14-tool,.ch15-tool) input:is([type=radio],[type=checkbox]){display:inline-block;width:18px;height:18px;margin:0 .45rem 0 0;padding:0;vertical-align:middle;accent-color:var(--gold)}
+.archive-guide :is(.ch14-tool,.ch15-tool) :is(button,select,textarea,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
