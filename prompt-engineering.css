@@ -195,3 +195,14 @@ html.light .archive-guide {
 .archive-guide .book-list>a>span>strong,.archive-guide .book-list>a>span>.muted{display:block;white-space:normal;overflow-wrap:anywhere}
 .archive-guide .book-list>a>span>strong{line-height:1.35}
 .archive-guide .book-list>a>span>.muted{line-height:1.5}
+
+
+/* Consistent chapter index across the landing page and individual chapters. */
+.archive-guide .pe-chapter-nav{scrollbar-gutter:stable}
+.archive-guide .pe-chapter-nav .pe-nav-home{display:block;margin:.25rem 0 .75rem}
+.archive-guide .pe-chapter-nav nav[aria-label="Chapters"]>ol{columns:1;margin:.5rem 0 1rem;padding-inline-start:1.5rem}
+.archive-guide .pe-chapter-nav nav[aria-label="Chapters"]>ol>li{margin:.55rem 0;line-height:1.5}
+.archive-guide .pe-chapter-nav nav[aria-label="Chapters"]>ol>li>a{display:block;border-inline-start:3px solid transparent;padding-inline-start:.4rem;overflow-wrap:anywhere}
+.archive-guide .pe-chapter-nav nav[aria-label="Chapters"]>ol>li>a[aria-current="page"]{border-inline-start-color:var(--gold);padding-inline-start:.4rem}
+.archive-guide .pe-chapter-nav .pe-nav-links{display:grid;gap:.65rem;padding-top:.75rem;border-top:1px solid var(--guide-rule)}
+.archive-guide .pe-chapter-nav .pe-nav-links>a{display:block;line-height:1.5;overflow-wrap:anywhere}
