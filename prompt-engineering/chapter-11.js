@@ -57,7 +57,7 @@
           })()
         : (() => {
             const pairs = first * (first - 1) / 2;
-            const triples = first * (first - 1) * (first - 2) / 6;
+            const triples = first < 3 ? 0 : first * (first - 1) * (first - 2) / 6;
             const total = 1 + first + pairs + triples;
             return [1, first, pairs, triples, total, total * second];
           })();
@@ -84,6 +84,7 @@
     find(builder, '[data-warning]').textContent = ['First-Person Narration', 'Third-Person Narration'].every(name => selected.includes(name))
       ? 'Perspective conflict: both first-person and third-person narration are selected.'
       : `${selected.length}/3 add-ons selected. Review the instructions together before testing.`;
+    find(builder, '[data-copy-fallback]').hidden = true;
     status(builder, '');
   };
   builder.addEventListener('change', updateBuilder);
@@ -113,6 +114,7 @@
     ].filter(Boolean).join('\n\n');
     find(studio, 'pre').textContent = text;
     find(studio, '[data-count]').textContent = `${Array.from(text).length} characters`;
+    find(studio, '[data-copy-fallback]').hidden = true;
     status(studio, '');
   };
   studio.addEventListener('input', updateStudio);
