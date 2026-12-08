@@ -1,0 +1,3 @@
+# Blog publication template (internal, not a published article)
+
+Create a root-level HTML page using the shared header, footer, style.css, blog.css and site.js from blog.html. Use an article with class blog-post, a unique title and canonical URL, a visible author handle and a time element with ISO date. Optional cover image, author link and coauthors require consent and appropriate rights. Add a blog-post-card to blog.html in descending publication date order, remove the empty state on first publication, and add the article URL to sitemap.xml. Do not publish this template as an article. No formal research classification is required for informal posts; distinguish personal opinion from factual claims. Obtain author approval before publication.
