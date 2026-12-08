@@ -71,7 +71,7 @@
     listen(root, '[data-reset]', () => { root.reset(); render(); });
     render();
   });
-  const builder = find(chapter, '[data-builder]');
+  const builder = find(chapter, '[data-ch11-builder]');
   const choices = all(builder, 'input');
   const getSelected = () => choices.filter(input => input.checked).map(input => input.value);
   const updateBuilder = () => {
@@ -106,7 +106,7 @@
   listen(explorer, '[data-reset]', () => { explorer.reset(); reveal(); });
   reveal();
 
-  const studio = find(chapter, '[data-studio]');
+  const studio = find(chapter, '[data-ch11-studio]');
   const updateStudio = () => {
     const text = [
       ...all(studio, '[data-field]').map(input => input.value.trim()),
