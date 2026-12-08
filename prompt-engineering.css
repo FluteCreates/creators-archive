@@ -1,1 +1,84 @@
-.pe-art{margin:1.5rem 0}.pe-art img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem;margin:1rem 0}.pe-grid>div,.pe-panel,.pe-exercise{border:1px solid var(--line);padding:1rem;background:var(--panel);margin-block:1rem}.pe-flow{text-align:center;font-weight:bold;color:var(--gold)}.pe-exercise label{display:block;margin:.6rem 0}.pe-exercise textarea,.pe-exercise input:not([type=checkbox]),.pe-exercise select{box-sizing:border-box;width:100%;padding:.5rem;color:inherit;background:var(--panel);border:1px solid var(--line);font:inherit}.pe-exercise textarea{min-height:5rem}.pe-exercise button{margin:.5rem .5rem .5rem 0}.pe-exercise output{display:block;white-space:pre-wrap;margin:1rem 0}.pe-exercise pre{white-space:pre-wrap;overflow-wrap:anywhere}.pe-exercise :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* Prompt Engineering — Illustrated reading edition.
+   Page-local styles; shared Archive theme tokens remain authoritative. */
+.archive-guide .pe-art {
+  margin: 1.5rem 0 2rem;
+  padding: 6px;
+  border: 1px solid var(--guide-rule);
+  background: var(--panel);
+}
+.archive-guide .pe-art img { display:block; width:100%; height:auto; border-radius:0; }
+.archive-guide .pe-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+  gap:14px; margin:1.5rem 0;
+}
+.archive-guide .pe-grid > div,
+.archive-guide .pe-panel,
+.archive-guide .pe-exercise {
+  min-width:0; border:1px solid var(--guide-rule);
+  border-radius:2px; padding:clamp(16px,3vw,26px);
+  background:var(--panel); overflow-wrap:anywhere;
+}
+.archive-guide .pe-grid > div { margin:0; }
+.archive-guide .pe-panel,.archive-guide .pe-exercise { margin:1.75rem 0; }
+.archive-guide .pe-panel { border-left:3px solid var(--gold); }
+.archive-guide .pe-panel h2 { font-size:1.45rem; margin:0 0 .75rem; }
+.archive-guide .pe-grid h3,.archive-guide .pe-exercise h3 { margin:0 0 .85rem; color:var(--gold); }
+.archive-guide .pe-exercise h3 { padding-bottom:12px; border-bottom:1px solid var(--guide-rule); font-size:1.45rem; font-weight:400; }
+.archive-guide .pe-panel p:last-child,.archive-guide .pe-grid p:last-child { margin-bottom:0; }
+.archive-guide .pe-flow { text-align:center; font-weight:600; color:var(--gold); padding:14px; border-block:1px solid var(--guide-rule); }
+.archive-guide .pe-exercise label { display:block; margin:14px 0; color:var(--muted); font-size:.88rem; font-weight:600; }
+.archive-guide .pe-exercise textarea,
+.archive-guide .pe-exercise input:not([type=checkbox]),
+.archive-guide .pe-exercise select {
+  display:block; box-sizing:border-box; width:100%; min-width:0;
+  margin:6px 0 0; padding:11px 12px; border:1px solid var(--line);
+  border-radius:2px; background:var(--bg); color:var(--ink);
+  font:400 1rem/1.5 system-ui,sans-serif;
+}
+.archive-guide .pe-exercise textarea { min-height:90px; resize:vertical; }
+.archive-guide .pe-exercise select { min-height:44px; }
+.archive-guide .pe-exercise label:has(input[type=checkbox]) {
+  display:flex; align-items:flex-start; gap:12px; padding:12px;
+  border:1px solid var(--line); background:var(--bg);
+  color:var(--ink); font-weight:400; cursor:pointer;
+}
+.archive-guide .pe-exercise input[type=checkbox] {
+  display:inline-block; width:18px; height:18px; flex:0 0 18px;
+  margin:4px 0 0; padding:0; accent-color:var(--gold);
+}
+.archive-guide .pe-exercise label:has(input[type=checkbox]:checked) { border-color:var(--gold); }
+.archive-guide .pe-exercise button {
+  display:inline-flex; align-items:center; justify-content:center;
+  max-width:100%; min-height:44px; margin:8px 8px 8px 0; padding:9px 16px;
+  background:var(--panel); color:var(--gold); border:1px solid var(--gold);
+  border-radius:2px; font-size:.9rem; font-weight:600; white-space:normal;
+}
+.archive-guide .pe-exercise button:not(:disabled):hover { background:var(--gold); color:var(--accent-ink); }
+.archive-guide .pe-exercise button:disabled { opacity:.5; cursor:not-allowed; }
+.archive-guide .pe-exercise output {
+  display:block; max-width:100%; margin:16px 0; padding:14px;
+  border:1px solid var(--line); border-left:3px solid var(--gold);
+  background:var(--bg); color:var(--ink); font-size:.94rem;
+  font-weight:400; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.archive-guide .pe-exercise output:empty { display:none; }
+.archive-guide [data-modules] output,.archive-guide [data-builder] output {
+  max-height:360px; overflow:auto; font-family:ui-monospace,Consolas,monospace; font-size:.85rem;
+}
+.archive-guide [data-quiz] > p { margin:22px 0 8px; font-weight:600; }
+.archive-guide [data-quiz] > button { margin-bottom:18px; }
+.archive-guide [data-ledger] > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 14px; max-height:620px; overflow:auto; padding:12px; border:1px solid var(--line); background:var(--bg); }
+.archive-guide [data-ledger] > div > label { margin:8px 0; }
+.archive-guide [data-ledger] > div > label:nth-child(3n+2) { grid-column:2; grid-row:span 2; }
+.archive-guide [data-ledger] > div > label:nth-child(3n) { grid-column:1; border-bottom:1px solid var(--guide-rule); padding-bottom:14px; }
+.archive-guide .pe-grid pre { margin:10px 0 0; padding:12px; font-size:.85rem; }
+.archive-guide .pe-exercise :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+@media(max-width:600px) {
+  .archive-guide .pe-art { padding:4px; margin:1rem 0 1.5rem; }
+  .archive-guide .pe-grid { grid-template-columns:minmax(0,1fr); }
+  .archive-guide .pe-exercise,.archive-guide .pe-panel { padding:16px; }
+  .archive-guide [data-ledger] > div { display:block; padding:10px; }
+  .archive-guide [data-ledger] > div > label:nth-child(3n) { margin-bottom:18px; }
+  .archive-guide .pe-exercise button { width:100%; margin-right:0; }
+}
