@@ -59,3 +59,9 @@
 .workshop .instrument button:is(#json-format,#json-minify,#json-copy,#json-download,#regex-example):hover{background:#34536f;color:#fff}
 .workshop .instrument button:is(#json-check,#character-check,#lorebook-check,#prompt-check,#plugin-check,#plugin-inspect,#prompt-inspect,#regex-run){background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .workshop .instrument button:is(#json-check,#character-check,#lorebook-check,#prompt-check,#plugin-check,#plugin-inspect,#prompt-inspect,#regex-run):hover{background:var(--panel);color:var(--gold)}
+
+/* JSON utility toolbar and full-width feedback. */
+.workshop .instrument > #json-status:not(:empty){display:block;width:100%;max-width:none;margin:16px auto;box-sizing:border-box;text-align:center}
+.workshop .instrument-actions:has(#json-check){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;margin:12px auto 0}
+.workshop .instrument-actions:has(#json-check) button{width:100%;min-width:0;margin:0;padding:10px 8px}
+@media(max-width:600px){.workshop .instrument-actions:has(#json-check){grid-template-columns:repeat(2,minmax(0,1fr))}.workshop .instrument-actions #json-check{grid-column:1/-1}}
