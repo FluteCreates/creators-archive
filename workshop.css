@@ -84,3 +84,5 @@
 .workshop #budget-left.budget-over,.workshop #budget-status.budget-over{color:#e35d6a;font-weight:700}
 
 .workshop #budget-fill.budget-over,.workshop #budget-reserved.budget-over{background:#e35d6a}
+
+.workshop #kw-results .kw-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.workshop #kw-results .kw-group{border:1px solid var(--line);background:var(--bg);padding:16px;min-width:0}.workshop #kw-results h3,.workshop #kw-results h4{text-align:center;margin:8px 0 12px}.workshop #kw-results .kw-group>strong{display:block;text-align:center;margin-bottom:12px}.workshop #kw-results .kw-key{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.workshop #kw-results .kw-key>span:last-child{flex-shrink:0;font-size:.85rem}.workshop #kw-results .kw-positive{color:#4caf78;font-weight:700}.workshop #kw-results .kw-negative{color:#e35d6a;font-weight:700}.workshop #kw-results .kw-explanation{text-align:center;font-size:.9rem}@media(max-width:600px){.workshop #kw-results .kw-summary{grid-template-columns:1fr}}
