@@ -1,93 +1,173 @@
-/* Prompt Engineering — Illustrated reading edition.
-   Page-local styles; shared Archive theme tokens remain authoritative. */
-.archive-guide .pe-art {
-  margin: 1.5rem 0 2rem;
-  padding: 6px;
-  border: 1px solid var(--guide-rule);
-  background: var(--panel);
+/* The Art of Prompt Engineering — CSS Standard V2.0
+   Shared Archive palette remains authoritative. All guide-specific components
+   live here; no global site stylesheet or interactive scripts are modified. */
+
+/* 01 — Design tokens */
+.archive-guide {
+  --pe-radius:2px;
+  --pe-pad:clamp(16px,3vw,24px);
+  --pe-control-border:#718399;
+  --pe-success:#91d3ab;
+  --pe-error:#f4a4a4;
+  --pe-touch:44px;
 }
-.archive-guide .pe-art img { display:block; width:100%; height:auto; border-radius:0; }
-.archive-guide .pe-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
-  gap:14px; margin:1.5rem 0;
-}
-.archive-guide .pe-grid > div,
-.archive-guide .pe-panel,
-.archive-guide .pe-exercise {
-  min-width:0; border:1px solid var(--guide-rule);
-  border-radius:2px; padding:clamp(16px,3vw,26px);
-  background:var(--panel); overflow-wrap:anywhere;
-}
-.archive-guide .pe-grid > div { margin:0; }
-.archive-guide .pe-panel,.archive-guide .pe-exercise { margin:1.75rem 0; }
-.archive-guide .pe-panel { border-left:3px solid var(--gold); }
-.archive-guide .pe-panel h2 { font-size:1.45rem; margin:0 0 .75rem; }
-.archive-guide .pe-grid h3,.archive-guide .pe-exercise h3 { margin:0 0 .85rem; color:var(--gold); }
-.archive-guide .pe-exercise h3 { padding-bottom:12px; border-bottom:1px solid var(--guide-rule); font-size:1.45rem; font-weight:400; }
-.archive-guide .pe-panel p:last-child,.archive-guide .pe-grid p:last-child { margin-bottom:0; }
-.archive-guide .pe-flow { text-align:center; font-weight:600; color:var(--gold); padding:14px; border-block:1px solid var(--guide-rule); }
-.archive-guide .pe-exercise label { display:block; margin:14px 0; color:var(--muted); font-size:.88rem; font-weight:600; }
-.archive-guide .pe-exercise textarea,
-.archive-guide .pe-exercise input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),
-.archive-guide .pe-exercise select {
-  display:block; box-sizing:border-box; width:100%; min-width:0;
-  margin:6px 0 0; padding:11px 12px; border:1px solid var(--line);
-  border-radius:2px; background:var(--bg); color:var(--ink);
-  font:400 1rem/1.5 system-ui,sans-serif;
-}
-.archive-guide .pe-exercise textarea { min-height:90px; resize:vertical; }
-.archive-guide .pe-exercise select { min-height:44px; }
-.archive-guide .pe-exercise label:has(input:is([type=checkbox],[type=radio])) {
-  display:flex; align-items:flex-start; gap:12px; padding:12px;
-  border:1px solid var(--line); background:var(--bg);
-  color:var(--ink); font-weight:400; cursor:pointer;
-}
-.archive-guide .pe-exercise input[type=checkbox] {
-  display:inline-block; width:18px; height:18px; flex:0 0 18px;
-  margin:4px 0 0; padding:0; accent-color:var(--gold);
-}
-.archive-guide .pe-exercise label:has(input[type=checkbox]:checked) { border-color:var(--gold); }
-.archive-guide .pe-exercise button {
-  display:inline-flex; align-items:center; justify-content:center;
-  max-width:100%; min-height:44px; margin:8px 8px 8px 0; padding:9px 16px;
-  background:var(--panel); color:var(--gold); border:1px solid var(--gold);
-  border-radius:2px; font-size:.9rem; font-weight:600; white-space:normal;
-}
-.archive-guide .pe-exercise button:not(:disabled):hover { background:var(--gold); color:var(--accent-ink); }
-.archive-guide .pe-exercise button:disabled { opacity:.5; cursor:not-allowed; }
-.archive-guide .pe-exercise output {
-  display:block; max-width:100%; margin:16px 0; padding:14px;
-  border:1px solid var(--line); border-left:3px solid var(--gold);
-  background:var(--bg); color:var(--ink); font-size:.94rem;
-  font-weight:400; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere;
-}
-.archive-guide .pe-exercise output:empty { display:none; }
-.archive-guide [data-modules] output,.archive-guide [data-builder] output {
-  max-height:360px; overflow:auto; font-family:ui-monospace,Consolas,monospace; font-size:.85rem;
-}
-.archive-guide [data-quiz] > p { margin:22px 0 8px; font-weight:600; }
-.archive-guide [data-quiz] > button { margin-bottom:18px; }
-.archive-guide [data-ledger] > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 14px; max-height:620px; overflow:auto; padding:12px; border:1px solid var(--line); background:var(--bg); }
-.archive-guide [data-ledger] > div > label { margin:8px 0; }
-.archive-guide [data-ledger] > div > label:nth-child(3n+2) { grid-column:2; grid-row:span 2; }
-.archive-guide [data-ledger] > div > label:nth-child(3n) { grid-column:1; border-bottom:1px solid var(--guide-rule); padding-bottom:14px; }
-.archive-guide .pe-grid pre { margin:10px 0 0; padding:12px; font-size:.85rem; }
-.archive-guide .pe-exercise :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-@media(max-width:600px) {
-  .archive-guide .pe-art { padding:4px; margin:1rem 0 1.5rem; }
-  .archive-guide .pe-grid { grid-template-columns:minmax(0,1fr); }
-  .archive-guide .pe-exercise,.archive-guide .pe-panel { padding:16px; }
-  .archive-guide [data-ledger] > div { display:block; padding:10px; }
-  .archive-guide [data-ledger] > div > label:nth-child(3n) { margin-bottom:18px; }
-  .archive-guide .pe-exercise button { width:100%; margin-right:0; }
+html.light .archive-guide {
+  --pe-control-border:#8a7961;
+  --pe-success:#23643a;
+  --pe-error:#9b3131;
 }
 
-/* Choice controls retain their native compact dimensions. */
-.archive-guide .pe-exercise input:is([type=radio],[type=checkbox]){width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--gold)}
-.archive-guide .pe-exercise input[type=range]{width:100%;padding:0;accent-color:var(--gold)}
-.archive-guide .pe-exercise button:is(:hover,:focus-visible){text-decoration:none}
+/* 02 — Editorial typography */
+.archive-guide .editorial-subtitle{color:var(--muted);font-style:italic;margin:.5rem 0 1rem}
+.archive-guide .editorial-author-note{padding:var(--pe-pad);margin:1.5rem 0;border:1px solid var(--guide-rule);border-left:3px solid var(--gold);background:var(--panel)}
+.archive-guide .editorial-recap-remember{margin:1.5rem 0}
+.archive-guide article :is(h2,h3,h4,legend){overflow-wrap:anywhere}
 
-/* QA: compact native choices in the newer workshop containers. */
-.archive-guide :is(.ch14-tool,.ch15-tool) input:is([type=radio],[type=checkbox]){display:inline-block;width:18px;height:18px;margin:0 .45rem 0 0;padding:0;vertical-align:middle;accent-color:var(--gold)}
-.archive-guide :is(.ch14-tool,.ch15-tool) :is(button,select,textarea,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 03 — Reading layout and navigation */
+.archive-guide :is(.book-nav,.book-subnav) summary{cursor:pointer;font-weight:700;color:var(--gold);padding:.6rem 0;overflow-wrap:anywhere;min-height:var(--pe-touch)}
+.archive-guide .book-nav a[aria-current=page]{font-weight:700;color:var(--gold);border-left:3px solid var(--gold);padding-left:.5rem}
+.archive-guide .book-subnav{border:1px solid var(--guide-rule);padding:1rem;margin:1.5rem 0;background:var(--panel);min-width:0}
+.archive-guide .book-subnav ol{columns:2;column-gap:2rem;padding-inline-start:1.5rem}
+.archive-guide .book-subnav li{break-inside:avoid;margin:.35rem 0}
+.archive-guide .book-subnav a{overflow-wrap:anywhere}
+.archive-guide .toc .book-subnav{padding:.5rem;margin:.6rem 0}
+.archive-guide .toc .book-subnav ol{columns:1;padding-inline-start:1rem}
+.archive-guide .toc .book-subnav li{margin:.4rem 0}
+.archive-guide .toc .book-subnav summary{font-size:.85rem}
+.archive-guide .book-pagination{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin:2rem 0}
+.archive-guide :is(.book-pagination a,.book-resume){display:inline-flex;align-items:center;min-height:var(--pe-touch);max-width:100%;border:1px solid var(--pe-control-border);padding:.75rem 1rem;background:var(--panel);color:var(--gold);text-decoration:none;overflow-wrap:anywhere}
+.archive-guide :is(.book-pagination a,.book-resume):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);text-decoration:none}
+.archive-guide .book-list{display:grid;gap:12px}
+.archive-guide .book-list a{display:grid;grid-template-columns:100px minmax(0,1fr);gap:1rem;align-items:center;padding:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;overflow-wrap:anywhere}
+.archive-guide .book-list img{width:100%;height:auto}
+.archive-guide .book-list small{display:block;color:var(--muted)}
+.archive-guide .book-progress{font-size:.85rem;color:var(--muted)}
+.archive-guide .pe-art{margin:1.5rem 0 2rem;padding:6px;border:1px solid var(--guide-rule);background:var(--panel)}
+.archive-guide .pe-art img{display:block;width:100%;height:auto;border-radius:0}
+
+/* 04 — Educational components */
+.archive-guide .pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:1.5rem 0}
+.archive-guide .pe-grid>div,.archive-guide :is(.pe-panel,.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool){min-width:0;max-width:100%;border:1px solid var(--guide-rule);border-radius:var(--pe-radius);padding:var(--pe-pad);background:var(--panel);overflow-wrap:anywhere}
+.archive-guide .pe-grid>div{margin:0}
+.archive-guide :is(.pe-panel,.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool){margin:1.5rem 0}
+.archive-guide .pe-panel{border-left:3px solid var(--gold)}
+.archive-guide .pe-panel h2{font-size:1.45rem;margin:0 0 .75rem}
+.archive-guide .pe-grid h3,.archive-guide .pe-exercise h3{margin:0 0 .85rem;color:var(--gold)}
+.archive-guide .pe-exercise h3{padding-bottom:12px;border-bottom:1px solid var(--guide-rule);font-size:1.45rem;font-weight:400}
+.archive-guide :is(.pe-panel,.pe-grid,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) p:last-child{margin-bottom:0}
+.archive-guide .pe-flow{text-align:center;font-weight:600;color:var(--gold);padding:14px;border-block:1px solid var(--guide-rule)}
+.archive-guide .book-references .ref-group{margin:1.5rem 0;padding:1.25rem;border:1px solid var(--guide-rule);background:var(--panel)}
+.archive-guide .book-references .ref-group h3{margin:0 0 1rem;color:var(--gold)}
+.archive-guide .book-references .ref-entry{padding:1rem 0;border-top:1px solid var(--guide-rule)}
+.archive-guide .book-references .ref-entry:last-child{padding-bottom:0}
+.archive-guide .book-references .ref-entry p{margin:.45rem 0;color:var(--muted)}
+.archive-guide .book-references .ref-entry .eyebrow{margin-bottom:.5rem}
+.archive-guide .book-references .pe-panel h3{margin-top:0}
+
+/* 05 — Responsive tables and prompt examples */
+.archive-guide :is(.pe-table-scroll,.editorial-table,.ch11-table,.ch14-table,.ch15-table){display:block;min-width:0;max-width:100%;overflow-x:auto;margin:1rem 0;overscroll-behavior-x:contain}
+.archive-guide :is(.pe-table-scroll,.editorial-table,.ch11-table,.ch14-table,.ch15-table)>table{display:table;width:100%;max-width:none;overflow:visible;border-collapse:collapse}
+.archive-guide article :is(th,td){padding:.65rem .75rem;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.archive-guide article pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:400 .9rem/1.65 ui-monospace,Consolas,monospace}
+.archive-guide .pe-grid pre{margin:10px 0 0;padding:12px;font-size:.85rem}
+
+/* 06 — Common workshop structure */
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) fieldset{min-inline-size:0;max-width:100%;border:1px solid var(--guide-rule);padding:.75rem;margin:.8rem 0}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) legend{max-width:100%;padding:0 .35rem;color:var(--gold);font-weight:600;font-size:.95rem;white-space:normal}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) label{display:block;margin:.75rem 0;color:var(--muted);font-size:.95rem;font-weight:500;line-height:1.5}
+
+/* 07 — Form controls */
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) :is(textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]):not([type=hidden])){display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:6px 0 0;padding:11px 12px;border:1px solid var(--pe-control-border);border-radius:var(--pe-radius);background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,sans-serif}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) textarea{min-height:90px;resize:vertical}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden])){min-height:var(--pe-touch)}
+.archive-guide article :is(input[type=radio],input[type=checkbox]){display:inline-block;width:18px;height:18px;min-height:0;flex:0 0 18px;margin:3px .45rem 0 0;padding:0;vertical-align:middle;accent-color:var(--gold)}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) label:has(input:is([type=checkbox],[type=radio])){display:flex;align-items:flex-start;gap:.6rem;min-height:var(--pe-touch);padding:.65rem .75rem;border:1px solid var(--pe-control-border);border-radius:var(--pe-radius);background:var(--bg);color:var(--ink);font-weight:400;cursor:pointer;overflow-wrap:anywhere}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) label:has(input:is([type=checkbox],[type=radio]):checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) label:has(input:disabled){opacity:.65;cursor:not-allowed}
+.archive-guide article input[type=range]{display:block;width:100%;min-width:0;min-height:var(--pe-touch);padding:0;accent-color:var(--gold);background:transparent;border:0}
+
+/* 08 — Buttons and interaction states */
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button,.archive-guide .archive-copybar button{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:var(--pe-touch);margin:.35rem .4rem .35rem 0;padding:.6rem 1rem;background:var(--panel);color:var(--gold);border:1px solid var(--gold);border-radius:var(--pe-radius);font:600 .9rem/1.45 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button:not(:disabled):is(:hover,:focus-visible),.archive-guide .archive-copybar button:not(:disabled):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);text-decoration:none}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold);font-weight:700}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button:disabled{opacity:.55;cursor:not-allowed}
+.archive-guide article :is(button,input,select,textarea,a,summary):focus-visible,.archive-guide .toc :is(a,summary):focus-visible,.archive-guide :is(.pe-table-scroll,.editorial-table,.ch11-table,.ch14-table,.ch15-table):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 09 — Feedback, scores and progress */
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) output{display:block;max-width:100%;margin:1rem 0;padding:.85rem;border:1px solid var(--guide-rule);border-left:3px solid var(--gold);background:var(--bg);color:var(--ink);font:400 .94rem/1.65 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) output:empty{display:none}
+.archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) :is([role=status],[aria-live=polite],.ch12-result,.ch13-result){max-width:100%;overflow-wrap:anywhere}
+.archive-guide :is(.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) p[role=status]:not(:empty){padding:.55rem .7rem;border-left:3px solid var(--gold);background:var(--bg);font-size:.94rem}
+.archive-guide article :is(progress,meter){display:block;width:100%;max-width:100%;height:1rem;margin:.65rem 0;accent-color:var(--gold)}
+.archive-guide article progress::-webkit-progress-bar{background:var(--bg);border-radius:var(--pe-radius)}
+.archive-guide article progress::-webkit-progress-value{background:var(--gold)}
+.archive-guide article progress::-moz-progress-bar{background:var(--gold)}
+.archive-guide [data-modules] output,.archive-guide [data-builder] output{max-height:360px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+.archive-guide [data-quiz]>p{margin:22px 0 8px;font-weight:600}
+.archive-guide [data-quiz]>button{margin-bottom:18px}
+.archive-guide [data-ledger]>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;max-height:620px;overflow:auto;padding:12px;border:1px solid var(--guide-rule);background:var(--bg)}
+.archive-guide [data-ledger]>div>label{margin:8px 0}
+.archive-guide [data-ledger]>div>label:nth-child(3n+2){grid-column:2;grid-row:span 2}
+.archive-guide [data-ledger]>div>label:nth-child(3n){grid-column:1;border-bottom:1px solid var(--guide-rule);padding-bottom:14px}
+
+/* 10 — Responsive behavior */
+@media(max-width:900px){
+  .archive-guide .toc>.book-subnav ol{columns:1}
+}
+@media(max-width:760px){
+  .archive-guide .book-subnav ol{columns:1}
+  .archive-guide .book-list a{grid-template-columns:76px minmax(0,1fr)}
+  .archive-guide .toc{display:block;position:static;max-height:none}
+  .archive-guide .book-nav:not([open]) nav{display:none!important}
+  .archive-guide .toc nav[aria-label=Chapters]>ol{columns:1}
+}
+@media(max-width:600px){
+  .archive-guide{--pe-pad:14px}
+  .archive-guide .pe-art{padding:4px;margin:1rem 0 1.5rem}
+  .archive-guide .pe-grid{grid-template-columns:minmax(0,1fr)}
+  .archive-guide .book-subnav{padding:.75rem}
+  .archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button{width:100%;margin-right:0}
+  .archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) fieldset{padding:.55rem}
+  .archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) label:has(input:is([type=checkbox],[type=radio])){padding:.55rem}
+  .archive-guide .book-pagination a{width:100%}
+  .archive-guide article :is(th,td){padding:.5rem;font-size:.9rem}
+  .archive-guide article pre{padding:12px;font-size:.85rem}
+  .archive-guide [data-ledger]>div{display:block;padding:10px}
+  .archive-guide [data-ledger]>div>label:nth-child(3n){margin-bottom:18px}
+  .archive-guide .book-references .ref-group{padding:1rem}
+}
+
+/* 11 — Accessibility */
+.archive-guide [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .archive-guide :is(button,input,select,textarea,a,progress){transition:none!important}
+}
+@media(forced-colors:active){
+  .archive-guide :is(button,input,select,textarea){forced-color-adjust:auto}
+  .archive-guide article input:is([type=checkbox],[type=radio]){accent-color:auto}
+  .archive-guide :is(.pe-exercise,.editorial-review,.ch10-tool,.ch11-tool,.ch12-tool,.ch13-tool,.ch14-tool,.ch15-tool) button[aria-pressed=true]{outline:2px solid Highlight}
+}
+
+/* 12 — Specialized visualizations: keep educational distinctions */
+#chapter-10 .ch10-nodes{display:flex;flex-wrap:wrap;gap:.6rem}
+#chapter-10 .ch10-nodes span{border:1px solid var(--guide-rule);padding:.7rem;border-radius:var(--pe-radius);flex:1 1 120px;min-width:0}
+#chapter-10 .ch10-diagram svg{width:100%;max-width:600px;height:auto;display:block}
+#chapter-10 .ch10-diagram{margin:1rem 0}
+#chapter-10 .pe-graph-accent{stroke:var(--gold)}
+#chapter-11 .ch11-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.5rem 1rem}
+#chapter-11 .ch11-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+#chapter-11 .ch11-field{display:block;margin:.6rem 0}
+#chapter-11 .ch11-metric{display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,1fr) auto;gap:.65rem;align-items:center}
+#chapter-11 [data-copy-example] .archive-copybar,#chapter-11 [data-ch11-studio] .archive-copybar{display:none}
+#chapter-12 .ch12-bar{display:flex;height:1.5rem;overflow:hidden;border:1px solid var(--pe-control-border);margin:.7rem 0}
+#chapter-12 .ch12-bar i:nth-child(1){background:#6366f1}
+#chapter-12 .ch12-bar i:nth-child(2){background:#64748b}
+#chapter-12 .ch12-bar i:nth-child(3){background:#0d9488}
+#chapter-12 .ch12-bar i:nth-child(4){background:#cbd5e1}
+#chapter-14 .ch14-diagram{overflow:auto;max-width:100%;white-space:pre}
+#chapter-14 .ch14-subnav ol{columns:2;column-gap:2rem}
+#chapter-14 .ch14-subnav li{break-inside:avoid;margin:.25rem 0}
+#chapter-15 .ch15-flow{display:grid;gap:.4rem;text-align:center;margin:1rem auto;max-width:36rem}
+#chapter-15 .ch15-flow div,#chapter-15 .ch15-record{border:1px solid var(--guide-rule);padding:.65rem;background:var(--panel)}
+@media(max-width:760px){#chapter-14 .ch14-subnav ol{columns:1}}
+@media(max-width:600px){#chapter-11 .ch11-metric{grid-template-columns:minmax(0,1fr) auto}#chapter-11 .ch11-metric :is(meter,progress){grid-column:1/-1}#chapter-11 .ch11-actions{display:grid;grid-template-columns:minmax(0,1fr)}}
