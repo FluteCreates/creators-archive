@@ -136,8 +136,11 @@ button:disabled{cursor:not-allowed}
 :where(.cta,.archive-top,.archive-copybar button,.learning-task>a,.archive-front .learning-entry a,.archive-home .discipline-links a,.archive-error .hero a,.archive-catalogue .catalogue-volume>p>a[href],.archive-front #about>p>a[href],main>a:first-child[href],main article>a:first-child[href],a[role="button"]):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold)}
 body:not(.workshop) button:not(:disabled):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold)}
 main :is(a.cta,a[role="button"],.learning-task>a,.archive-front .learning-entry a,.archive-home .discipline-links a,.archive-error .hero a,.archive-catalogue .catalogue-volume>p>a[href],.archive-front #about>p>a[href],.archive-destinations>a,.blog-contribute a):is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible){text-decoration:none}
-.archive-front .archive-destinations>a:is(:hover,:focus-visible){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{color:var(--gold);text-decoration:none}
+.archive-front .archive-destinations>a:is(:hover,:focus-visible){background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);text-decoration:none}
+.archive-front .archive-destinations>a:is(:hover,:focus-visible) :is(h3,p,.eyebrow,span){color:var(--bg);text-decoration:none}
+.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{border-color:currentColor}
+.archive-front .archive-destinations>a{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+@media(prefers-reduced-motion:reduce){.archive-front .archive-destinations>a{transition:none}}
 .archive-home .discipline-links a:is(:hover,:focus-visible),.archive-front .learning-entry a:is(:hover,:focus-visible),.learning-task>a:is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),.archive-catalogue .catalogue-volume>p>a[href]:is(:hover,:focus-visible),.archive-front #about>p>a[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible),.archive-copybar button:is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold);text-decoration:none}
 .cta:is(:hover,:focus-visible){filter:brightness(1.08);text-decoration:none}
 button,a.cta,.academy-reading a{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
