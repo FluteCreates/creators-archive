@@ -171,3 +171,27 @@ html.light .archive-guide {
 #chapter-15 .ch15-flow div,#chapter-15 .ch15-record{border:1px solid var(--guide-rule);padding:.65rem;background:var(--panel)}
 @media(max-width:760px){#chapter-14 .ch14-subnav ol{columns:1}}
 @media(max-width:600px){#chapter-11 .ch11-metric{grid-template-columns:minmax(0,1fr) auto}#chapter-11 .ch11-metric :is(meter,progress){grid-column:1/-1}#chapter-11 .ch11-actions{display:grid;grid-template-columns:minmax(0,1fr)}}
+
+/* 13 — Landing page refinements */
+.archive-guide #learning-paths{container-type:inline-size;container-name:pe-reading-paths}
+.archive-guide #learning-paths .pe-grid{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.archive-guide #learning-paths .pe-grid>div{display:flex;flex-direction:column;gap:.6rem;padding:clamp(14px,2.5vw,20px)}
+.archive-guide #learning-paths .pe-grid h3{font-size:1.3rem;line-height:1.3;margin:0}
+.archive-guide #learning-paths .pe-grid p{margin:0;line-height:1.6}
+.archive-guide #learning-paths .pe-grid p:last-child{margin-top:auto;padding-top:.4rem}
+.archive-guide #learning-paths .pe-grid a{display:inline-flex;align-items:center;min-height:var(--pe-touch);max-width:100%;overflow-wrap:anywhere}
+@container pe-reading-paths (min-width:520px){
+  .archive-guide #learning-paths .pe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container pe-reading-paths (min-width:960px){
+  .archive-guide #learning-paths .pe-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.archive-guide #glossary .pe-glossary-list{border-top:1px solid var(--guide-rule)}
+.archive-guide #glossary .pe-glossary-item{border-bottom:1px solid var(--guide-rule);min-width:0}
+.archive-guide #glossary .pe-glossary-item summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:var(--pe-touch);padding:.65rem .5rem;line-height:1.5;overflow-wrap:anywhere}
+.archive-guide #glossary .pe-glossary-item summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.archive-guide #glossary .pe-glossary-item p{margin:0;padding:0 .5rem 1rem 1.5rem;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.archive-guide .book-list>a>span{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.archive-guide .book-list>a>span>strong,.archive-guide .book-list>a>span>.muted{display:block;white-space:normal;overflow-wrap:anywhere}
+.archive-guide .book-list>a>span>strong{line-height:1.35}
+.archive-guide .book-list>a>span>.muted{line-height:1.5}
