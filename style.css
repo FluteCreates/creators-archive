@@ -130,3 +130,6 @@ main>a:first-child[href]:hover,main article>a:first-child[href]:hover,.archive-c
 
 /* Academy card action feedback */
 .archive-home .discipline-links a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,text-decoration-color .18s ease}.archive-home .discipline-links a:hover,.archive-home .discipline-links a:focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold);text-decoration:underline;text-underline-offset:3px}.archive-home .discipline-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){.archive-home .discipline-links a{transition:none}}
+
+/* Guide link interaction feedback */
+.archive-guide main a{transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease,border-color .18s ease}.archive-guide main a:hover,.archive-guide main a:focus-visible{color:var(--bg);background-color:var(--gold);border-color:var(--gold);text-decoration:underline;text-underline-offset:3px}.archive-guide main a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){.archive-guide main a{transition:none}}
