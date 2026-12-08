@@ -128,42 +128,32 @@ main>a:first-child[href]:hover,main article>a:first-child[href]:hover,.archive-c
 /* Personal avatars retain the Archive's editorial framing. */
 .article-byline img[src="assets/flute-avatar.webp"]{width:56px;height:56px;object-fit:cover;object-position:48% 40%;border:1px solid #a98b5570;border-radius:50%}.archive-catalogue .founder-profile>img[src="assets/flute-avatar.webp"]{padding:0;width:100%;height:auto;object-fit:contain;align-self:start;border-radius:2px}.archive-catalogue .founder-profile:has(>img[src="assets/flute-avatar.webp"]){grid-template-columns:minmax(150px,220px) minmax(0,1fr)}@media(max-width:520px){.archive-catalogue .founder-profile:has(>img[src="assets/flute-avatar.webp"]){grid-template-columns:1fr}.archive-catalogue .founder-profile>img[src="assets/flute-avatar.webp"]{width:min(100%,260px);margin:auto}}
 
-/* Academy card action feedback */
-.archive-home .discipline-links a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,text-decoration-color .18s ease}.archive-home .discipline-links a:hover,.archive-home .discipline-links a:focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold);text-decoration:underline;text-underline-offset:3px}.archive-home .discipline-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){.archive-home .discipline-links a{transition:none}}
 
-/* Guide link interaction feedback */
-.archive-guide main a{transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease,border-color .18s ease}.archive-guide main a:hover,.archive-guide main a:focus-visible{color:var(--bg);background-color:var(--gold);border-color:var(--gold);text-decoration:underline;text-underline-offset:3px}.archive-guide main a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){.archive-guide main a{transition:none}}
+/* Shared interaction system. Text links and action controls have distinct states. */
+main a:hover,main a:focus-visible,header nav a:hover,footer nav a:hover{ text-decoration:underline;text-underline-offset:4px }
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+:where(.cta,.archive-top,.archive-copybar button,.learning-task>a,.archive-front .learning-entry a,.archive-home .discipline-links a,.archive-error .hero a,.archive-catalogue .catalogue-volume>p>a[href],.archive-front #about>p>a[href],main>a:first-child[href],main article>a:first-child[href],a[role="button"]):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold)}
+body:not(.workshop) button:not(:disabled):is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold)}
+main :is(a.cta,a[role="button"],.learning-task>a,.archive-front .learning-entry a,.archive-home .discipline-links a,.archive-error .hero a,.archive-catalogue .catalogue-volume>p>a[href],.archive-front #about>p>a[href],.archive-destinations>a,.blog-contribute a):is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible){text-decoration:none}
+.archive-front .archive-destinations>a:is(:hover,:focus-visible){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{color:var(--gold);text-decoration:none}
+.archive-home .discipline-links a:is(:hover,:focus-visible),.archive-front .learning-entry a:is(:hover,:focus-visible),.learning-task>a:is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),.archive-catalogue .catalogue-volume>p>a[href]:is(:hover,:focus-visible),.archive-front #about>p>a[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible),.archive-copybar button:is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);border-color:var(--gold);text-decoration:none}
+.cta:is(:hover,:focus-visible){filter:brightness(1.08);text-decoration:none}
+button,a.cta,.academy-reading a{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+@media(prefers-reduced-motion:reduce){button,a.cta,.academy-reading a{transition:none}}
 
-/* Site-wide interactive feedback; preserve specialized Workshop and Blog controls. */
-main a:not(.cta):not(.brand):hover,main a:not(.cta):not(.brand):focus-visible{ text-decoration:underline;text-underline-offset:4px; } .archive-front .learning-entry a:hover,.archive-front .learning-entry a:focus-visible,.learning-task>a:hover,.learning-task>a:focus-visible,main>a:first-child[href]:hover,main article>a:first-child[href]:hover,.archive-catalogue .catalogue-volume>p>a[href]:hover,.archive-front #about>p>a[href]:hover,footer .archive-top:hover,footer .archive-top:focus-visible,.archive-copybar button:hover,.archive-copybar button:focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold)}body:not(.workshop) button:not(:disabled):hover,body:not(.workshop) button:not(:disabled):focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold)}header nav a:hover,footer nav a:hover,header nav a:focus-visible,footer nav a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:4px}.archive-front .archive-destinations>a:hover,.archive-front .archive-destinations>a:focus-visible{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.archive-front .archive-destinations>a:hover span{color:var(--gold);text-decoration:underline}.cta:hover,.cta:focus-visible{filter:brightness(1.13);text-decoration:underline;text-underline-offset:4px}button:disabled{cursor:not-allowed}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* Shared official Academy reference panels — all guides */
-.archive-guide .academy-reading{margin:1.5rem 0;padding:clamp(16px,3vw,24px);background:#172536;border:1px solid #455569;border-left:3px solid var(--gold,#e4b875);border-radius:10px;min-width:0;box-sizing:border-box}
-.archive-guide .academy-reading .academy-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--gold,#e4b875);font-weight:700;font-size:1.08rem;line-height:1.4}
-.archive-guide .academy-reading .academy-heading svg{width:25px;height:25px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
-.archive-guide .academy-reading .academy-subtitle{display:block;font-size:.8rem;font-weight:400;color:#b9c6d4}
-.archive-guide .academy-reading .academy-links{list-style:none;margin:0;padding:8px 0;border-top:1px solid #455569;border-bottom:1px solid #455569}
-.archive-guide .academy-reading .academy-links li{margin:0;padding:0;line-height:1.5}
-.archive-guide .academy-reading .academy-links a,.archive-guide .academy-reading .academy-topic{display:flex;align-items:baseline;gap:10px;padding:8px 6px;border-radius:4px;overflow-wrap:anywhere;color:#f0d7ac;text-decoration:none}
-.archive-guide .academy-reading .academy-links a::before,.archive-guide .academy-reading .academy-topic::before{content:"›";color:var(--gold,#e4b875);flex:none}
-.archive-guide .academy-reading .academy-links a::after{content:"↗";margin-left:auto;flex:none}
-.archive-guide .academy-reading .academy-links a:hover,.archive-guide .academy-reading .academy-links a:focus-visible{background:var(--gold,#e4b875);color:#101925;text-decoration:underline}
-.archive-guide .academy-reading .academy-links a:hover::before,.archive-guide .academy-reading .academy-links a:focus-visible::before{color:inherit}
-.archive-guide .academy-reading .academy-note{font-size:.85rem;color:#b9c6d4;margin:12px 0 5px;line-height:1.5}
-.archive-guide .academy-reading .academy-index{display:inline-block;color:var(--gold,#e4b875);font-weight:600;overflow-wrap:anywhere}
-.archive-guide a[href^="https://lorebary.com/academy"]{text-underline-offset:3px}
-@media(max-width:480px){.archive-guide .academy-reading{padding:14px}.archive-guide .academy-reading .academy-links a,.archive-guide .academy-reading .academy-topic{padding:9px 2px}.archive-guide .academy-reading .academy-heading{gap:8px}}
-
-/* Button labels remain clean on hover and keyboard focus; ordinary text links retain underlines. */
-button:is(:hover,:focus-visible),a.cta:is(:hover,:focus-visible),a[role="button"]:is(:hover,:focus-visible),.archive-front .learning-entry a:is(:hover,:focus-visible),.learning-task>a:is(:hover,:focus-visible),main>a:first-child[href]:is(:hover,:focus-visible),main article>a:first-child[href]:is(:hover,:focus-visible),.archive-catalogue .catalogue-volume>p>a[href]:is(:hover,:focus-visible),.archive-front #about>p>a[href]:is(:hover,:focus-visible),footer .archive-top:is(:hover,:focus-visible),.archive-home .discipline-links a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible),.archive-front .archive-destinations>a:is(:hover,:focus-visible) span{ text-decoration:none!important; }
-
-/* Academy panels are article blocks, never horizontal navigation layouts. */
-.archive-guide main .academy-reading{display:block;float:none;width:100%;max-width:100%;min-width:0;position:static;grid-column:1/-1;overflow-wrap:break-word}
-.archive-guide main .academy-reading .academy-links{display:block;width:100%;max-width:100%;padding:8px 0;list-style:none}
-.archive-guide main .academy-reading .academy-links>li{display:block;width:100%;min-width:0;max-width:100%}
-.archive-guide main .academy-reading .academy-links a,.archive-guide main .academy-reading .academy-topic{display:flex;width:100%;box-sizing:border-box;word-break:normal;overflow-wrap:break-word;white-space:normal}
-.archive-guide main .academy-reading .academy-note{display:block;width:auto;word-break:normal}
-
-/* Keep Academy links legible against their hover background. */
-.archive-guide main .academy-reading a.academy-index:is(:hover,:focus-visible),.archive-guide main .academy-reading .academy-links a:is(:hover,:focus-visible){background:var(--gold,#e4b875);color:#101925;text-decoration:none;border-radius:4px}
-.archive-guide main .academy-reading a:is(:hover,:focus-visible)::before,.archive-guide main .academy-reading a:is(:hover,:focus-visible)::after{color:inherit}
+/* Shared Academy references: theme-aware, vertical article components. */
+.archive-guide main .academy-reading{display:block;float:none;position:static;grid-column:1/-1;width:100%;max-width:100%;min-width:0;margin:1.5rem 0;padding:clamp(16px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;overflow-wrap:break-word}
+.academy-reading .academy-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--gold);font-weight:700;font-size:1.08rem;line-height:1.4}
+.academy-reading .academy-heading svg{width:25px;height:25px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.academy-reading .academy-subtitle{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
+.archive-guide main .academy-reading .academy-links{display:block;width:100%;max-width:100%;list-style:none;margin:0;padding:8px 0;border-block:1px solid var(--line)}
+.archive-guide main .academy-reading .academy-links>li{display:block;width:100%;min-width:0;margin:0;padding:0;line-height:1.5}
+.archive-guide main .academy-reading .academy-links a,.archive-guide main .academy-reading .academy-topic{display:flex;width:100%;align-items:baseline;gap:10px;padding:8px 6px;border-radius:4px;overflow-wrap:anywhere;word-break:normal;white-space:normal;color:var(--gold);text-decoration:none}
+.academy-reading .academy-links a::before,.academy-reading .academy-topic::before{content:"›";flex:none}
+.academy-reading .academy-links a::after{content:"↗";margin-left:auto;flex:none}
+.archive-guide main .academy-reading .academy-note{display:block;width:auto;font-size:.85rem;color:var(--muted);margin:12px 0 5px;line-height:1.5}
+.archive-guide main .academy-reading .academy-index{display:inline-block;padding:4px 6px;color:var(--gold);font-weight:600;overflow-wrap:anywhere;border-radius:4px}
+.archive-guide main .academy-reading a.academy-index:is(:hover,:focus-visible),.archive-guide main .academy-reading .academy-links a:is(:hover,:focus-visible){background:var(--gold);color:var(--accent-ink);text-decoration:none}
+@media(max-width:480px){.archive-guide main .academy-reading{padding:14px}.archive-guide main .academy-reading .academy-links a,.archive-guide main .academy-reading .academy-topic{padding:9px 2px}.academy-reading .academy-heading{gap:8px}}
