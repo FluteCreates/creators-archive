@@ -136,3 +136,20 @@ main>a:first-child[href]:hover,main article>a:first-child[href]:hover,.archive-c
 
 /* Site-wide interactive feedback; preserve specialized Workshop and Blog controls. */
 main a:not(.cta):not(.brand):hover,main a:not(.cta):not(.brand):focus-visible{ text-decoration:underline;text-underline-offset:4px; } .archive-front .learning-entry a:hover,.archive-front .learning-entry a:focus-visible,.learning-task>a:hover,.learning-task>a:focus-visible,main>a:first-child[href]:hover,main article>a:first-child[href]:hover,.archive-catalogue .catalogue-volume>p>a[href]:hover,.archive-front #about>p>a[href]:hover,footer .archive-top:hover,footer .archive-top:focus-visible,.archive-copybar button:hover,.archive-copybar button:focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold)}body:not(.workshop) button:not(:disabled):hover,body:not(.workshop) button:not(:disabled):focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold)}header nav a:hover,footer nav a:hover,header nav a:focus-visible,footer nav a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:4px}.archive-front .archive-destinations>a:hover,.archive-front .archive-destinations>a:focus-visible{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.archive-front .archive-destinations>a:hover span{color:var(--gold);text-decoration:underline}.cta:hover,.cta:focus-visible{filter:brightness(1.13);text-decoration:underline;text-underline-offset:4px}button:disabled{cursor:not-allowed}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Shared official Academy reference panels — all guides */
+.archive-guide .academy-reading{margin:1.5rem 0;padding:clamp(16px,3vw,24px);background:#172536;border:1px solid #455569;border-left:3px solid var(--gold,#e4b875);border-radius:10px;min-width:0;box-sizing:border-box}
+.archive-guide .academy-reading .academy-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--gold,#e4b875);font-weight:700;font-size:1.08rem;line-height:1.4}
+.archive-guide .academy-reading .academy-heading svg{width:25px;height:25px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.archive-guide .academy-reading .academy-subtitle{display:block;font-size:.8rem;font-weight:400;color:#b9c6d4}
+.archive-guide .academy-reading .academy-links{list-style:none;margin:0;padding:8px 0;border-top:1px solid #455569;border-bottom:1px solid #455569}
+.archive-guide .academy-reading .academy-links li{margin:0;padding:0;line-height:1.5}
+.archive-guide .academy-reading .academy-links a,.archive-guide .academy-reading .academy-topic{display:flex;align-items:baseline;gap:10px;padding:8px 6px;border-radius:4px;overflow-wrap:anywhere;color:#f0d7ac;text-decoration:none}
+.archive-guide .academy-reading .academy-links a::before,.archive-guide .academy-reading .academy-topic::before{content:"›";color:var(--gold,#e4b875);flex:none}
+.archive-guide .academy-reading .academy-links a::after{content:"↗";margin-left:auto;flex:none}
+.archive-guide .academy-reading .academy-links a:hover,.archive-guide .academy-reading .academy-links a:focus-visible{background:var(--gold,#e4b875);color:#101925;text-decoration:underline}
+.archive-guide .academy-reading .academy-links a:hover::before,.archive-guide .academy-reading .academy-links a:focus-visible::before{color:inherit}
+.archive-guide .academy-reading .academy-note{font-size:.85rem;color:#b9c6d4;margin:12px 0 5px;line-height:1.5}
+.archive-guide .academy-reading .academy-index{display:inline-block;color:var(--gold,#e4b875);font-weight:600;overflow-wrap:anywhere}
+.archive-guide a[href^="https://lorebary.com/academy"]{text-underline-offset:3px}
+@media(max-width:480px){.archive-guide .academy-reading{padding:14px}.archive-guide .academy-reading .academy-links a,.archive-guide .academy-reading .academy-topic{padding:9px 2px}.archive-guide .academy-reading .academy-heading{gap:8px}}
