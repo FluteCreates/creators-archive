@@ -29,7 +29,7 @@
 .archive-guide .pe-flow { text-align:center; font-weight:600; color:var(--gold); padding:14px; border-block:1px solid var(--guide-rule); }
 .archive-guide .pe-exercise label { display:block; margin:14px 0; color:var(--muted); font-size:.88rem; font-weight:600; }
 .archive-guide .pe-exercise textarea,
-.archive-guide .pe-exercise input:not([type=checkbox]),
+.archive-guide .pe-exercise input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),
 .archive-guide .pe-exercise select {
   display:block; box-sizing:border-box; width:100%; min-width:0;
   margin:6px 0 0; padding:11px 12px; border:1px solid var(--line);
@@ -38,7 +38,7 @@
 }
 .archive-guide .pe-exercise textarea { min-height:90px; resize:vertical; }
 .archive-guide .pe-exercise select { min-height:44px; }
-.archive-guide .pe-exercise label:has(input[type=checkbox]) {
+.archive-guide .pe-exercise label:has(input:is([type=checkbox],[type=radio])) {
   display:flex; align-items:flex-start; gap:12px; padding:12px;
   border:1px solid var(--line); background:var(--bg);
   color:var(--ink); font-weight:400; cursor:pointer;
@@ -82,3 +82,8 @@
   .archive-guide [data-ledger] > div > label:nth-child(3n) { margin-bottom:18px; }
   .archive-guide .pe-exercise button { width:100%; margin-right:0; }
 }
+
+/* Choice controls retain their native compact dimensions. */
+.archive-guide .pe-exercise input:is([type=radio],[type=checkbox]){width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--gold)}
+.archive-guide .pe-exercise input[type=range]{width:100%;padding:0;accent-color:var(--gold)}
+.archive-guide .pe-exercise button:is(:hover,:focus-visible){text-decoration:none}
