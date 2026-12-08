@@ -1,0 +1,17 @@
+#chapter-11 .ch11-tool { min-width: 0; margin: 1rem 0; }
+#chapter-11 fieldset { border: 1px solid var(--guide-rule); min-width: 0; margin: .8rem 0; }
+#chapter-11 .ch11-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem 1rem; }
+#chapter-11 .ch11-options label { display: flex; align-items: baseline; gap: .4rem; }
+#chapter-11 .ch11-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+#chapter-11 button[aria-pressed="true"] { outline: 2px solid var(--gold); outline-offset: 2px; }
+#chapter-11 button:disabled { opacity: .65; }
+#chapter-11 .ch11-field { display: block; margin: .6rem 0; }
+#chapter-11 input[type="range"], #chapter-11 textarea, #chapter-11 select { max-width: 100%; }
+#chapter-11 textarea { display: block; width: 100%; box-sizing: border-box; color: inherit; background: var(--panel); }
+#chapter-11 [hidden] { display: none !important; }
+#chapter-11 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#chapter-11 .ch11-metric { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, 1fr) auto; gap: .65rem; align-items: center; }
+#chapter-11 meter, #chapter-11 progress { width: 100%; accent-color: var(--gold); }
+#chapter-11 .ch11-table { overflow-x: auto; }
+#chapter-11 .ch11-table table { width: 100%; }
+#chapter-11 th, #chapter-11 td { text-align: start; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--guide-rule); }
