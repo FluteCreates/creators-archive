@@ -71,3 +71,5 @@
 .workshop .catalogue-volume>h2 small{display:block;width:max-content;margin:12px auto 0;font-family:inherit;font-size:.35em;line-height:1.5;letter-spacing:.04em}
 
 .workshop .instrument #kw-run{background:var(--gold);color:var(--bg)}.workshop .instrument #kw-run:hover{background:var(--panel);color:var(--gold)}.workshop .instrument #kw-example{border-color:#7295b5;background:#20364c;color:#e0edfa}.workshop .instrument #kw-example:hover{background:#34536f;color:#fff}
+
+.workshop .budget-track{display:flex;height:18px;width:100%;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:3px;margin:16px auto}.workshop #budget-fill{background:var(--gold)}.workshop #budget-reserved{background:#7295b5}.workshop #budget-example,.workshop #budget-reset{background:#20364c;color:#e0edfa;border-color:#7295b5}.workshop #budget-example:hover,.workshop #budget-reset:hover{background:#34536f;color:#fff}
