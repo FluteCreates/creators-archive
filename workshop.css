@@ -43,3 +43,9 @@
 .workshop .instrument .workshop-return{text-align:center;margin:24px 0 0}
 .workshop .workshop-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1px solid var(--gold);border-radius:3px;background:var(--bg);color:var(--gold);font-weight:600;text-decoration:none}
 .workshop .workshop-return a:hover,.workshop .workshop-return a:focus-visible{background:var(--gold);color:var(--bg)}
+
+/* Center the text blocks themselves, not only their inline text. */
+.workshop .instrument > p,.workshop .instrument > h3,.workshop .instrument > h4{margin-inline:auto;max-width:100%;width:100%;box-sizing:border-box}
+.workshop .instrument > p{max-width:78ch}
+.workshop .workshop-directory .workshop-note{max-width:none;width:100%;margin-inline:auto;box-sizing:border-box}
+.workshop .instrument :is([id$="-results"],#prompt-inspection)>p{max-width:none;width:100%;box-sizing:border-box}
